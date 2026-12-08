@@ -18,7 +18,7 @@
 
       <div class="nav-label">Módulos del Sistema</div>
       <nav class="nav-menu">
-        <a href="archivo.html" class="nav-btn active">
+        <a href="index.html" class="nav-btn active">
           <span>📊</span> Panel Principal & KPIs
         </a>
         <a href="repositorios ssot.html" class="nav-btn">
@@ -43,8 +43,12 @@
           <span class="std-badge">OWASP AI</span>
         </div>
         <div class="sidebar-tools">
-          <button type="button" id="exportReportBtn" class="sidebar-mini-btn">📥 Exportar</button>
-          <button type="button" id="resetDemoBtn" class="sidebar-mini-btn">↺ Reset</button>
+          <button type="button" id="exportReportBtn" class="sidebar-mini-btn">
+            📥 Exportar
+          </button>
+          <button type="button" id="resetDemoBtn" class="sidebar-mini-btn">
+            ↺ Reset
+          </button>
         </div>
       </div>
     </aside>
@@ -54,7 +58,8 @@
         <div class="topbar-title">
           <h2>Panel Principal — Sistema SEG-TS (AA3)</h2>
           <p>
-            Sistema Estándar de Gestión de Conocimiento y Trazabilidad de Software
+            Sistema Estándar de Gestión de Conocimiento y Trazabilidad de
+            Software
           </p>
         </div>
 
@@ -72,8 +77,17 @@
             <span class="dot"></span>
             <span>AA3_Grupo2_DiseñoYDesarrolloDeSistemas</span>
           </div>
-          <button type="button" id="themeToggleBtn" class="icon-btn" title="Cambiar tema">🌙</button>
-          <a href="gobernanza de IA.html" class="btn btn-primary">+ Registrar Prompt IA</a>
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="icon-btn"
+            title="Cambiar tema"
+          >
+            🌙
+          </button>
+          <a href="gobernanza de IA.html" class="btn btn-primary"
+            >+ Registrar Prompt IA</a
+          >
         </div>
       </header>
 
@@ -83,13 +97,21 @@
             <div>
               <h3>Prototipo Funcional AA3 — Grupo 02 (CERTUS)</h3>
               <p>
-                Solución diseñada tras el diagnóstico AA1 y AA2 para eliminar la dispersión documental (20%–30% de tiempo perdido según Atlassian) mediante SSOT, Docs as Code y Gobernanza Ética de IA.
+                Solución diseñada tras el diagnóstico AA1 y AA2 para eliminar la
+                dispersión documental (20%–30% de tiempo perdido según
+                Atlassian) mediante SSOT, Docs as Code y Gobernanza Ética de IA.
               </p>
             </div>
             <div class="hero-pills">
-              <a href="repositorios ssot.html" class="hero-pill">🗂️ Validar Nomenclatura</a>
-              <a href="flujo docs as code.html" class="hero-pill">⚙️ Simular PR</a>
-              <a href="gobernanza de IA.html" class="hero-pill">🛡️ Auditar Prompt</a>
+              <a href="repositorios ssot.html" class="hero-pill"
+                >🗂️ Validar Nomenclatura</a
+              >
+              <a href="flujo docs as code.html" class="hero-pill"
+                >⚙️ Simular PR</a
+              >
+              <a href="gobernanza de IA.html" class="hero-pill"
+                >🛡️ Auditar Prompt</a
+              >
             </div>
           </div>
 
@@ -149,15 +171,40 @@
               <div class="sim-controls">
                 <div class="sim-slider-group">
                   <label>Equipo <span id="simTeamVal">5 devs</span></label>
-                  <input type="range" id="simTeamSize" min="3" max="20" value="5" />
+                  <input
+                    type="range"
+                    id="simTeamSize"
+                    min="3"
+                    max="20"
+                    value="5"
+                  />
                 </div>
                 <div class="sim-slider-group">
-                  <label>Dedicación <span id="simHoursVal">30 h/sem</span></label>
-                  <input type="range" id="simHoursWeek" min="15" max="45" step="5" value="30" />
+                  <label
+                    >Dedicación <span id="simHoursVal">30 h/sem</span></label
+                  >
+                  <input
+                    type="range"
+                    id="simHoursWeek"
+                    min="15"
+                    max="45"
+                    step="5"
+                    value="30"
+                  />
                 </div>
                 <div class="sim-slider-group">
-                  <label>Adopción SEG-TS <span id="simAdoptionVal">100%</span></label>
-                  <input type="range" id="simAdoption" min="0" max="100" step="10" value="100" />
+                  <label
+                    >Adopción SEG-TS
+                    <span id="simAdoptionVal">100%</span></label
+                  >
+                  <input
+                    type="range"
+                    id="simAdoption"
+                    min="0"
+                    max="100"
+                    step="10"
+                    value="100"
+                  />
                 </div>
               </div>
 
@@ -179,25 +226,37 @@
               <div class="bar-chart">
                 <div class="bar-item">
                   <div class="bar-labels">
-                    <span>Búsqueda de info (Antes: Drive / WhatsApp disperso)</span>
+                    <span
+                      >Búsqueda de info (Antes: Drive / WhatsApp disperso)</span
+                    >
                     <span class="text-danger">26% del tiempo</span>
                   </div>
                   <div class="bar-track">
-                    <div id="barBeforePct" class="bar-fill bar-fill-danger bar-w-26"></div>
+                    <div
+                      id="barBeforePct"
+                      class="bar-fill bar-fill-danger bar-w-26"
+                    ></div>
                   </div>
                 </div>
                 <div class="bar-item">
                   <div class="bar-labels">
                     <span>Búsqueda con taxonomía SSOT SEG-TS (Simulado)</span>
-                    <span id="barAfterLabel" class="text-success">4% del tiempo</span>
+                    <span id="barAfterLabel" class="text-success"
+                      >4% del tiempo</span
+                    >
                   </div>
                   <div class="bar-track">
-                    <div id="barAfterPct" class="bar-fill bar-fill-success bar-w-4"></div>
+                    <div
+                      id="barAfterPct"
+                      class="bar-fill bar-fill-success bar-w-4"
+                    ></div>
                   </div>
                 </div>
                 <div class="bar-item">
                   <div class="bar-labels">
-                    <span>Trazabilidad de prompts IA con contraste primario</span>
+                    <span
+                      >Trazabilidad de prompts IA con contraste primario</span
+                    >
                     <span class="text-primary">100% auditado</span>
                   </div>
                   <div class="bar-track">
@@ -236,21 +295,36 @@
               <div class="stage-card" data-stage="aa1">
                 <span class="tag tag-success">AA1 • Completado</span>
                 <h4>1. Problema y Drive Base</h4>
-                <p>Identificación del problema profesional y carpetas 01–06 en la nube.</p>
+                <p>
+                  Identificación del problema profesional y carpetas 01–06 en la
+                  nube.
+                </p>
               </div>
               <div class="stage-card" data-stage="aa2">
                 <span class="tag tag-success">AA2 • Completado</span>
                 <h4>2. Diagnóstico y Propuesta</h4>
-                <p>Contraste Gemini vs. 6 fuentes primarias y diseño conceptual de SEG-TS.</p>
+                <p>
+                  Contraste Gemini vs. 6 fuentes primarias y diseño conceptual
+                  de SEG-TS.
+                </p>
               </div>
               <div class="stage-card active" data-stage="aa3">
                 <span class="tag tag-info">AA3 • Prototipo Vivo</span>
                 <h4>3. Prototipo Funcional SEG-TS</h4>
-                <p>Plataforma interactiva para validar SSOT, Docs as Code y Gobernanza IA.</p>
+                <p>
+                  Plataforma interactiva para validar SSOT, Docs as Code y
+                  Gobernanza IA.
+                </p>
               </div>
             </div>
             <div id="stageDetailBox" class="naming-feedback mt-md">
-              <strong>AA3 — Prototipo Funcional Interactivo SEG-TS (Entrega Final):</strong> Materialización de la propuesta SEG-TS en una plataforma interactiva con explorador SSOT, validador de nomenclatura, simulador CI/CD Docs as Code y auditor OWASP en vivo.
+              <strong
+                >AA3 — Prototipo Funcional Interactivo SEG-TS (Entrega
+                Final):</strong
+              >
+              Materialización de la propuesta SEG-TS en una plataforma
+              interactiva con explorador SSOT, validador de nomenclatura,
+              simulador CI/CD Docs as Code y auditor OWASP en vivo.
             </div>
           </div>
         </section>
