@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEG-TS | Equipo & Normativa</title>
+    <link rel="stylesheet" href="archivo.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div class="brand-info">
+          <h1>SEG-TS</h1>
+          <span>Grupo 02 • Certus</span>
+        </div>
+      </div>
+
+      <div class="nav-label">Módulos del Sistema</div>
+      <nav class="nav-menu">
+        <a href="archivo.html" class="nav-btn">
+          <span>📊</span> Panel Principal & KPIs
+        </a>
+        <a href="repositorios ssot.html" class="nav-btn">
+          <span>🗂️</span> Repositorio SSOT
+        </a>
+        <a href="flujo docs as code.html" class="nav-btn">
+          <span>⚙️</span> Flujo Docs as Code
+        </a>
+        <a href="gobernanza de IA.html" class="nav-btn">
+          <span>🤖</span> Gobernanza de IA
+        </a>
+        <a href="Equipo & Normativa.html" class="nav-btn active">
+          <span>👥</span> Equipo & Normativa
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Estándares Activos:</strong>
+        <div class="badge-row">
+          <span class="std-badge">ISO/IEC 12207</span>
+          <span class="std-badge">ISO/IEC 25010</span>
+          <span class="std-badge">OWASP AI</span>
+        </div>
+        <div class="sidebar-tools">
+          <button type="button" id="exportReportBtn" class="sidebar-mini-btn">📥 Exportar</button>
+          <button type="button" id="resetDemoBtn" class="sidebar-mini-btn">↺ Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Gobernanza del Equipo & Marco Normativo</h2>
+          <p>
+            Roles del Grupo 02 (Certus), tablero Kanban AA3, cronograma y referencias APA
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <div class="global-search-box">
+            <input
+              type="text"
+              id="globalTopicSearch"
+              class="search-input"
+              placeholder="🔍 Buscar tema (OWASP, ISO, Drive, PR)..."
+            />
+            <div id="globalSearchResults" class="search-dropdown"></div>
+          </div>
+          <div class="repo-pill" title="AA3_Grupo2_DiseñoYDesarrolloDeSistemas">
+            <span class="dot"></span>
+            <span>AA3_Grupo2_DiseñoYDesarrolloDeSistemas</span>
+          </div>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Cambiar tema">🌙</button>
+          <a href="gobernanza de IA.html" class="btn btn-primary">+ Registrar Prompt IA</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view-section active">
+          <div class="card">
+            <div class="card-header">
+              <h3>Matriz de Roles — Grupo 02 (Haz clic en un integrante)</h3>
+              <span class="tag tag-info">Docente: Elizabeth Julia Lira Mamani</span>
+            </div>
+            <div class="team-grid" id="interactiveTeamGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Tablero Kanban de Seguimiento (AA1 → AA3)</h3>
+              <span class="tag tag-success">Cambia el estado en vivo</span>
+            </div>
+            <div class="kanban-grid" id="kanbanBoard"></div>
+          </div>
+
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header">
+                <h3>Cronograma del Proyecto (Semanas 1 a 8)</h3>
+                <span class="tag tag-info">Anexo 4 AA2</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Sem.</th>
+                      <th>Fase</th>
+                      <th>Actividad / Entregable</th>
+                      <th>Responsable(s)</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scheduleTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Base Normativa y Fuentes Primarias (APA 7)</h3>
+                <span class="tag tag-success">6 Fuentes Validadas</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Fuente / Norma</th>
+                      <th>Tipo</th>
+                      <th>Aplicación en SEG-TS</th>
+                      <th>Cita</th>
+                    </tr>
+                  </thead>
+                  <tbody id="normativeTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast">Acción completada correctamente</div>
+    <script src="archivo.js"></script>
+  </body>
+</html>

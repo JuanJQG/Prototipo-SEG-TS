@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEG-TS | Flujo Docs as Code</title>
+    <link rel="stylesheet" href="archivo.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div class="brand-info">
+          <h1>SEG-TS</h1>
+          <span>Grupo 02 • Certus</span>
+        </div>
+      </div>
+
+      <div class="nav-label">Módulos del Sistema</div>
+      <nav class="nav-menu">
+        <a href="archivo.html" class="nav-btn">
+          <span>📊</span> Panel Principal & KPIs
+        </a>
+        <a href="repositorios ssot.html" class="nav-btn">
+          <span>🗂️</span> Repositorio SSOT
+        </a>
+        <a href="flujo docs as code.html" class="nav-btn active">
+          <span>⚙️</span> Flujo Docs as Code
+        </a>
+        <a href="gobernanza de IA.html" class="nav-btn">
+          <span>🤖</span> Gobernanza de IA
+        </a>
+        <a href="Equipo & Normativa.html" class="nav-btn">
+          <span>👥</span> Equipo & Normativa
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Estándares Activos:</strong>
+        <div class="badge-row">
+          <span class="std-badge">ISO/IEC 12207</span>
+          <span class="std-badge">ISO/IEC 25010</span>
+          <span class="std-badge">OWASP AI</span>
+        </div>
+        <div class="sidebar-tools">
+          <button type="button" id="exportReportBtn" class="sidebar-mini-btn">📥 Exportar</button>
+          <button type="button" id="resetDemoBtn" class="sidebar-mini-btn">↺ Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Flujo Docs as Code & Control de Versiones</h2>
+          <p>
+            Sincronización obligatoria entre cambios de código, pipeline CI/CD y documentación Markdown
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <div class="global-search-box">
+            <input
+              type="text"
+              id="globalTopicSearch"
+              class="search-input"
+              placeholder="🔍 Buscar tema (OWASP, ISO, Drive, PR)..."
+            />
+            <div id="globalSearchResults" class="search-dropdown"></div>
+          </div>
+          <div class="repo-pill" title="AA3_Grupo2_DiseñoYDesarrolloDeSistemas">
+            <span class="dot"></span>
+            <span>AA3_Grupo2_DiseñoYDesarrolloDeSistemas</span>
+          </div>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Cambiar tema">🌙</button>
+          <a href="gobernanza de IA.html" class="btn btn-primary">+ Registrar Prompt IA</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view-section active">
+          <div class="card">
+            <div class="card-header">
+              <h3>Pipeline Automático Docs-Sync Gate (CI/CD)</h3>
+              <span class="tag tag-info">Ejecución en vivo al enviar PR</span>
+            </div>
+            <div class="pipeline-steps">
+              <div class="pipe-step" id="pipeStep1">
+                <span>1️⃣ Gate Commit</span>
+                <strong>Conventional Commits</strong>
+              </div>
+              <div class="pipe-step" id="pipeStep2">
+                <span>2️⃣ Gate Docs</span>
+                <strong>Sync /docs/*.md</strong>
+              </div>
+              <div class="pipe-step" id="pipeStep3">
+                <span>3️⃣ Gate Norma</span>
+                <strong>ISO/IEC 12207</strong>
+              </div>
+              <div class="pipe-step" id="pipeStep4">
+                <span>4️⃣ Gate Merge</span>
+                <strong>OWASP & Fusión</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Simulador de Commit & Pull Request</h3>
+                <span class="tag tag-info">Git + Markdown</span>
+              </div>
+              <p class="card-hint">
+                Prueba desmarcar el check de documentación para demostrar cómo SEG-TS bloquea un Pull Request sin respaldo documental.
+              </p>
+              <form id="prForm">
+                <div class="form-group">
+                  <label>Tipo de Commit (Conventional Commits)</label>
+                  <select id="prType" class="form-control">
+                    <option value="feat(docs)">feat(docs): Nueva especificación de módulo</option>
+                    <option value="fix(arch)">fix(arch): Corrección de diagrama o arquitectura</option>
+                    <option value="sec(ai)">sec(ai): Auditoría de código generado por IA</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Título del Cambio</label>
+                  <input
+                    type="text"
+                    id="prTitle"
+                    class="form-control"
+                    placeholder="Ej. Documentar validación de trazabilidad AA3"
+                    required
+                  />
+                </div>
+                <div class="grid-equal grid-compact">
+                  <div class="form-group">
+                    <label>Archivo Markdown (/docs)</label>
+                    <input
+                      type="text"
+                      id="prDocFile"
+                      class="form-control"
+                      value="docs/arquitectura/SEG-TS-spec.md"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Autor del Cambio</label>
+                    <select id="prAuthor" class="form-control">
+                      <option value="Juan Quiñones">Juan Quiñones (Gestor Digital)</option>
+                      <option value="Yair Padilla">Yair Padilla (Especialista IA)</option>
+                      <option value="Melanie Rolin">Melanie Rolin (Líder Proyecto)</option>
+                      <option value="Dilmer Chipana">Dilmer Chipana (Investigador)</option>
+                      <option value="Cristhian Mendoza">Cristhian Mendoza (Documentador)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="md-toolbar">
+                    <label>Editor Markdown en Vivo & Vista Previa</label>
+                    <select id="mdTemplateSelect" class="filter-select select-compact">
+                      <option value="spec">Plantilla: Especificación</option>
+                      <option value="adr">Plantilla: ADR (Decisión)</option>
+                      <option value="audit">Plantilla: Auditoría IA</option>
+                    </select>
+                  </div>
+                  <div class="md-split">
+                    <textarea id="mdLiveEditor" class="form-control md-editor"># Especificación Técnica SEG-TS
+
+## Cambio Implementado
+- Validación de trazabilidad entre código fuente y `/docs`.
+- Cumplimiento de **ISO/IEC 12207**.
+
+## Checklist de Revisión
+- Revisión de pares completada</textarea>
+                    <div id="mdLivePreview" class="md-preview"></div>
+                  </div>
+                </div>
+
+                <div class="checkbox-row">
+                  <input type="checkbox" id="prDocCheck" checked />
+                  <label for="prDocCheck">
+                    Confirmo que el archivo <code>.md</code> y los criterios ISO/IEC 12207 fueron actualizados.
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  ▶ Ejecutar Pipeline CI/CD & Crear PR
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Historial de Pull Requests</h3>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-outline btn-sm btn-primary" data-pr-filter="all">Todos</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-pr-filter="merged">Fusionados</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-pr-filter="blocked">Bloqueados</button>
+                </div>
+              </div>
+              <p class="card-hint">
+                Haz clic en cualquier Pull Request para inspeccionar el log del pipeline y su diff documental.
+              </p>
+              <div class="pr-list" id="prList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast">Acción completada correctamente</div>
+    <script src="archivo.js"></script>
+  </body>
+</html>

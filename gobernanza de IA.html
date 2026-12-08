@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEG-TS | Gobernanza de IA</title>
+    <link rel="stylesheet" href="archivo.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div class="brand-info">
+          <h1>SEG-TS</h1>
+          <span>Grupo 02 • Certus</span>
+        </div>
+      </div>
+
+      <div class="nav-label">Módulos del Sistema</div>
+      <nav class="nav-menu">
+        <a href="archivo.html" class="nav-btn">
+          <span>📊</span> Panel Principal & KPIs
+        </a>
+        <a href="repositorios ssot.html" class="nav-btn">
+          <span>🗂️</span> Repositorio SSOT
+        </a>
+        <a href="flujo docs as code.html" class="nav-btn">
+          <span>⚙️</span> Flujo Docs as Code
+        </a>
+        <a href="gobernanza de IA.html" class="nav-btn active">
+          <span>🤖</span> Gobernanza de IA
+        </a>
+        <a href="Equipo & Normativa.html" class="nav-btn">
+          <span>👥</span> Equipo & Normativa
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Estándares Activos:</strong>
+        <div class="badge-row">
+          <span class="std-badge">ISO/IEC 12207</span>
+          <span class="std-badge">ISO/IEC 25010</span>
+          <span class="std-badge">OWASP AI</span>
+        </div>
+        <div class="sidebar-tools">
+          <button type="button" id="exportReportBtn" class="sidebar-mini-btn">📥 Exportar</button>
+          <button type="button" id="resetDemoBtn" class="sidebar-mini-btn">↺ Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Gobernanza Ética y Auditoría de IA Generativa</h2>
+          <p>
+            Auditor OWASP en tiempo real, contraste contra fuentes primarias y bitácora 03_Prompts_IA
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <div class="global-search-box">
+            <input
+              type="text"
+              id="globalTopicSearch"
+              class="search-input"
+              placeholder="🔍 Buscar tema (OWASP, ISO, Drive, PR)..."
+            />
+            <div id="globalSearchResults" class="search-dropdown"></div>
+          </div>
+          <div class="repo-pill" title="AA3_Grupo2_DiseñoYDesarrolloDeSistemas">
+            <span class="dot"></span>
+            <span>AA3_Grupo2_DiseñoYDesarrolloDeSistemas</span>
+          </div>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Cambiar tema">🌙</button>
+          <a href="#promptForm" class="btn btn-primary">+ Nuevo Prompt</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view-section active">
+          <div class="grid-2 mb-lg">
+            <div class="card">
+              <div class="card-header">
+                <h3>Registrar & Auditar Consulta IA</h3>
+                <div class="btn-group">
+                  <button type="button" id="loadRiskyPromptBtn" class="btn btn-outline btn-sm">⚠️ Probar Riesgo</button>
+                  <button type="button" id="loadSafePromptBtn" class="btn btn-outline btn-sm">✓ Probar Conforme</button>
+                </div>
+              </div>
+
+              <div class="audit-meter-box">
+                <div class="bar-labels mb-md">
+                  <span>Auditoría Ética & OWASP en Tiempo Real</span>
+                  <span id="auditScoreLabel">0% cumplimiento</span>
+                </div>
+                <div class="bar-track">
+                  <div id="auditScoreBar" class="bar-fill bar-fill-danger bar-w-0"></div>
+                </div>
+                <div id="auditAlertsBox" class="audit-alerts"></div>
+              </div>
+
+              <form id="promptForm">
+                <div class="grid-equal grid-compact">
+                  <div class="form-group">
+                    <label>Herramienta IA Utilizada</label>
+                    <select id="aiTool" class="form-control">
+                      <option value="Google Gemini">Google Gemini</option>
+                      <option value="GitHub Copilot">GitHub Copilot</option>
+                      <option value="ChatGPT">ChatGPT</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Propósito de la Consulta</label>
+                    <input
+                      type="text"
+                      id="aiPurpose"
+                      class="form-control"
+                      placeholder="Ej. Análisis de riesgos en repositorio"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Prompt Ejecutado</label>
+                  <textarea
+                    id="aiPromptText"
+                    class="form-control"
+                    placeholder="Escribe el prompt estructurado (evita credenciales o datos personales)..."
+                    required
+                  ></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Fuente Primaria de Contraste (Validación Humana)</label>
+                  <input
+                    type="text"
+                    id="aiSource"
+                    class="form-control"
+                    placeholder="Ej. OWASP AI Security Guide (2024) / ISO/IEC 25010"
+                    required
+                  />
+                </div>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="aiCheck1" required />
+                  <label for="aiCheck1">Sin datos sensibles o credenciales expuestas (Privacidad OWASP).</label>
+                </div>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="aiCheck2" required />
+                  <label for="aiCheck2">Verificado contra alucinaciones y licencias de software.</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  Guardar en Bitácora Auditada (03_Prompts_IA)
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Protocolo & Matriz de Validación (AA2)</h3>
+                <span class="tag tag-info">IA vs. Fuentes Primarias</span>
+              </div>
+              <div class="protocol-list">
+                <div class="protocol-item">
+                  <strong>1. La IA no es Fuente Única de Verdad:</strong> Toda estadística (ej. 20%–30% pérdida de tiempo) se contrasta con fuentes indexadas antes de aprobarse.
+                </div>
+                <div class="protocol-item protocol-item-accent">
+                  <strong>2. Revisión de Seguridad OWASP:</strong> Escaneo de secretos, datos personales (PII), vulnerabilidades y licencias antes de hacer merge.
+                </div>
+                <div class="protocol-item protocol-item-success">
+                  <strong>3. Trazabilidad en 03_Prompts_IA:</strong> Cada prompt queda documentado con ID, herramienta, fuente de contraste y dictamen del equipo.
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Afirmación IA</th>
+                      <th>Fuente Contraste</th>
+                      <th>Dictamen AA2</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>20%–30% tiempo perdido</td>
+                      <td>Atlassian (2024)</td>
+                      <td><span class="tag tag-warn">Validado parcial</span></td>
+                    </tr>
+                    <tr>
+                      <td>Riesgos seguridad / licencias</td>
+                      <td>OWASP & Octoverse</td>
+                      <td><span class="tag tag-success">Validado total</span></td>
+                    </tr>
+                    <tr>
+                      <td>Beneficios Docs as Code + SSOT</td>
+                      <td>IEEE / ISO 12207</td>
+                      <td><span class="tag tag-success">Validado total</span></td>
+                    </tr>
+                    <tr>
+                      <td>Contexto Perú sin estudio local</td>
+                      <td>Revisión del equipo</td>
+                      <td><span class="tag tag-info">Contextualizado</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Bitácora Oficial de Prompts Validados (AA1 - AA2 - AA3)</h3>
+              <div class="btn-group">
+                <select id="aiFilterTool" class="filter-select select-compact">
+                  <option value="all">Todas las herramientas</option>
+                  <option value="Google Gemini">Google Gemini</option>
+                  <option value="GitHub Copilot">GitHub Copilot</option>
+                  <option value="ChatGPT">ChatGPT</option>
+                </select>
+                <span class="tag tag-success" id="promptBadgeCount">4 Registros Auditados</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID & Propósito</th>
+                    <th>Herramienta</th>
+                    <th>Prompt Ejecutado</th>
+                    <th>Fuente de Contraste</th>
+                    <th>Dictamen & Detalle</th>
+                  </tr>
+                </thead>
+                <tbody id="promptTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast">Acción completada correctamente</div>
+    <script src="archivo.js"></script>
+  </body>
+</html>

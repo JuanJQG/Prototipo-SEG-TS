@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEG-TS | Repositorio SSOT</title>
+    <link rel="stylesheet" href="archivo.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div class="brand-info">
+          <h1>SEG-TS</h1>
+          <span>Grupo 02 • Certus</span>
+        </div>
+      </div>
+
+      <div class="nav-label">Módulos del Sistema</div>
+      <nav class="nav-menu">
+        <a href="archivo.html" class="nav-btn">
+          <span>📊</span> Panel Principal & KPIs
+        </a>
+        <a href="repositorios ssot.html" class="nav-btn active">
+          <span>🗂️</span> Repositorio SSOT
+        </a>
+        <a href="flujo docs as code.html" class="nav-btn">
+          <span>⚙️</span> Flujo Docs as Code
+        </a>
+        <a href="gobernanza de IA.html" class="nav-btn">
+          <span>🤖</span> Gobernanza de IA
+        </a>
+        <a href="Equipo & Normativa.html" class="nav-btn">
+          <span>👥</span> Equipo & Normativa
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Estándares Activos:</strong>
+        <div class="badge-row">
+          <span class="std-badge">ISO/IEC 12207</span>
+          <span class="std-badge">ISO/IEC 25010</span>
+          <span class="std-badge">OWASP AI</span>
+        </div>
+        <div class="sidebar-tools">
+          <button type="button" id="exportReportBtn" class="sidebar-mini-btn">📥 Exportar</button>
+          <button type="button" id="resetDemoBtn" class="sidebar-mini-btn">↺ Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Repositorio Centralizado (Single Source of Truth)</h2>
+          <p>
+            Estructura unificada de carpetas (01–06) y validador automático de nomenclatura
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <div class="global-search-box">
+            <input
+              type="text"
+              id="globalTopicSearch"
+              class="search-input"
+              placeholder="🔍 Buscar tema (OWASP, ISO, Drive, PR)..."
+            />
+            <div id="globalSearchResults" class="search-dropdown"></div>
+          </div>
+          <div class="repo-pill" title="AA3_Grupo2_DiseñoYDesarrolloDeSistemas">
+            <span class="dot"></span>
+            <span>AA3_Grupo2_DiseñoYDesarrolloDeSistemas</span>
+          </div>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Cambiar tema">🌙</button>
+          <a href="gobernanza de IA.html" class="btn btn-primary">+ Registrar Prompt IA</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view-section active">
+          <div class="card">
+            <div class="card-header">
+              <h3>Explorador Unificado (Google Drive + GitHub Repository Template)</h3>
+              <span class="tag tag-info">Haz clic en una carpeta para filtrar</span>
+            </div>
+            <div class="explorer-toolbar">
+              <input
+                type="text"
+                id="ssotSearch"
+                class="search-input"
+                placeholder="Buscar por nombre de carpeta, archivo, estándar o responsable..."
+              />
+              <select id="ssotFilter" class="filter-select">
+                <option value="all">Todas las carpetas (01 - 06)</option>
+                <option value="01_Problema">01_Problema</option>
+                <option value="02_Fuentes">02_Fuentes</option>
+                <option value="03_Prompts_IA">03_Prompts_IA</option>
+                <option value="04_Cronograma_Roles">04_Cronograma_Roles</option>
+                <option value="05_Evidencias">05_Evidencias</option>
+                <option value="06_Entregable_Final">06_Entregable_Final</option>
+              </select>
+            </div>
+            <div class="folder-grid" id="folderGrid"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Índice de Activos Digitales Controlados</h3>
+                <span id="assetCountLabel" class="tag tag-success">8 archivos visibles</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Carpeta</th>
+                      <th>Archivo Estandarizado</th>
+                      <th>Versión</th>
+                      <th>Propietario</th>
+                      <th>Estado</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ssotTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Validador de Nomenclatura & Nuevo Activo</h3>
+                <span class="tag tag-warn">Control Anti-Duplicados</span>
+              </div>
+              <p class="card-hint">
+                Prueba escribir un nombre informal como <code>avance final ok.docx</code> para ver cómo SEG-TS detecta malas prácticas y sugiere el formato estándar.
+              </p>
+              <form id="ssotAssetForm">
+                <div class="form-group">
+                  <label>Nombre del Archivo Propuesto</label>
+                  <input
+                    type="text"
+                    id="namingTestInput"
+                    class="form-control"
+                    value="avance final ok.docx"
+                    required
+                  />
+                  <div id="namingFeedback" class="naming-feedback"></div>
+                  <button
+                    type="button"
+                    id="applyNamingSuggestion"
+                    class="btn btn-outline btn-sm mt-sm"
+                  >
+                    ✨ Aplicar nombre sugerido
+                  </button>
+                </div>
+
+                <div class="form-group">
+                  <label>Carpeta Destino SSOT</label>
+                  <select id="newAssetFolder" class="form-control">
+                    <option value="01_Problema">01_Problema</option>
+                    <option value="02_Fuentes">02_Fuentes</option>
+                    <option value="03_Prompts_IA">03_Prompts_IA</option>
+                    <option value="04_Cronograma_Roles">04_Cronograma_Roles</option>
+                    <option value="05_Evidencias">05_Evidencias</option>
+                    <option value="06_Entregable_Final" selected>06_Entregable_Final</option>
+                  </select>
+                </div>
+
+                <div class="grid-equal grid-compact">
+                  <div class="form-group">
+                    <label>Responsable</label>
+                    <select id="newAssetOwner" class="form-control">
+                      <option value="Juan Quiñones">Juan Quiñones</option>
+                      <option value="Melanie Rolin">Melanie Rolin</option>
+                      <option value="Yair Padilla">Yair Padilla</option>
+                      <option value="Dilmer Chipana">Dilmer Chipana</option>
+                      <option value="Cristhian Mendoza">Cristhian Mendoza</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Estándar Asociado</label>
+                    <select id="newAssetStandard" class="form-control">
+                      <option value="ISO/IEC 12207">ISO/IEC 12207</option>
+                      <option value="ISO/IEC 25010">ISO/IEC 25010</option>
+                      <option value="OWASP AI Guide">OWASP AI Guide</option>
+                      <option value="APA 7 / IEEE">APA 7 / IEEE</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  + Registrar Activo en Repositorio SSOT
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast">Acción completada correctamente</div>
+    <script src="archivo.js"></script>
+  </body>
+</html>
